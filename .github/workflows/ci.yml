@@ -1,0 +1,26 @@
+name: Angel21056Rosales
+
+on:
+  workflow_dispatch: 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: List files
+        run: ls -R
+
+      - name: Validate HTML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tidy
+          tidy -e *.html || true
+
+      - name: Validate CSS
+        run: |
+          sudo apt-get install -y csslint
+          csslint *.css || true
